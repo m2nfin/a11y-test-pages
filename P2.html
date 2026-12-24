@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가나다시 공공서비스예약 - 서비스 찾기</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="notice-bar">이 페이지는 웹 접근성 평가를 위해 만든 가상 사이트입니다. 실제 기관이 아니며 예약할 수 없습니다.</div>
+
+<header>
+  <div class="util-bar"><div class="wrap">
+    <a href="P6.html">로그인</a>
+    <a href="P6.html">회원가입</a>
+    <a href="help.html">도움말</a>
+  </div></div>
+  <div class="wrap brand-row">
+    <a class="logo" href="P2.html"><img src="img/logo.svg" alt="가나다시 공공서비스예약" width="280" height="44"></a>
+    <form class="search" action="#" role="search">
+      <label for="q" class="sr-only">서비스 검색어</label>
+      <input type="text" id="q" name="q" placeholder="어떤 서비스를 찾고 계신가요?">
+      <button type="submit">검색</button>
+    </form>
+    <a class="icon-link" href="favorite.html"><img src="img/heart.svg" alt="" width="24" height="24">관심 서비스</a>
+  </div>
+  <nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+    <ul>
+      <li><a href="list-sports.html">체육시설</a></li>
+      <li><a href="list-space.html">공간시설</a></li>
+      <li><a href="list-culture.html">문화체험</a></li>
+      <li><a href="list-class.html">교육강좌</a></li>
+      <li><a href="P4.html">이용안내</a></li>
+    </ul>
+  </div></nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1 class="page-title">공공서비스 찾기</h1>
+  <ul class="quick">
+    <li><a href="P4.html">공지사항</a></li>
+    <li><a href="P6.html">체육시설 대관 신청</a></li>
+    <li><a href="P8.html">홍보 영상·새소식</a></li>
+    <li><a href="my-reservation.html">나의 예약내역</a></li>
+  </ul>
+
+  <div class="hero" id="hero">
+    <img class="on" src="img/banner-hall.svg" alt="공공 체육관 대관 안내, 평일 저녁과 주말 대관 신청 접수" width="1200" height="380">
+    <img src="img/banner-skate.svg" alt="겨울 야외 스케이트장 예약 오픈, 12월 20일부터 가나다광장에서 운영" width="1200" height="380">
+    <img src="img/banner-craft.svg" alt="주말 가족 공예 교실, 도자기·목공 체험 수강생 모집" width="1200" height="380">
+    <button type="button" class="hero-ctrl" id="hero-ctrl">배너 멈춤</button>
+  </div>
+
+  <img src="img/line.svg" alt="" width="1200" height="4">
+
+  <section>
+    <h2>이렇게 예약해요</h2>
+    <ol class="steps">
+      <li>1. 예약할 서비스 분야를 골라요</li>
+      <li>2. 이용할 지역(구)을 골라요</li>
+      <li>3. 달력에서 날짜와 시간을 고르고 예약해요</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>지금 접수 중인 서비스</h2>
+    <div class="tab-row" role="tablist" aria-label="서비스 분야">
+      <button type="button" role="tab" id="tab-culture" aria-selected="true" aria-controls="panel-culture">문화·교육</button>
+      <button type="button" role="tab" id="tab-sports" aria-selected="false" aria-controls="panel-sports">체육시설</button>
+    </div>
+
+    <div role="tabpanel" id="panel-culture" aria-labelledby="tab-culture">
+      <div class="cards">
+        <div class="card">
+          <img src="img/fac-reading.svg" alt="도서관 세미나실" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge free">무료</span></div>
+            <h3>작은 도서관 세미나실</h3>
+            <p class="desc">다라 작은 도서관 · 최대 12명</p>
+            <dl><dt>접수기간</dt><dd>상시</dd><dt>이용기간</dt><dd>평일 9시 ~ 18시</dd></dl>
+            <button type="button" class="btn primary" data-name="작은 도서관 세미나실">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-pottery.svg" alt="도자기 물레 체험" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>주말 가족 도자기 교실</h3>
+            <p class="desc">가나다 문화센터 · 4회 과정</p>
+            <dl><dt>접수기간</dt><dd>12.10 ~ 12.24</dd><dt>이용기간</dt><dd>1.06 ~ 1.27</dd></dl>
+            <button type="button" class="btn primary" data-name="주말 가족 도자기 교실">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-camping.svg" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>가나다 숲속 가족 캠핑장</h3>
+            <p class="desc">가나다 자연휴양림 · 1박</p>
+            <dl><dt>접수기간</dt><dd>매주 월요일</dd><dt>이용기간</dt><dd>그다음 주 금·토</dd></dl>
+            <button type="button" class="btn primary" data-name="가나다 숲속 가족 캠핑장">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-concert.svg" alt="야외 공연장 무대" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge info">안내중</span><span class="badge free">무료</span></div>
+            <h3>시민 송년 음악회</h3>
+            <p class="desc">가나다 아트홀 · 선착순 300명</p>
+            <dl><dt>접수기간</dt><dd>12.16 ~ 12.26</dd><dt>이용기간</dt><dd>12.28</dd></dl>
+            <button type="button" class="btn primary" data-name="시민 송년 음악회">예약하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-sports" aria-labelledby="tab-sports" hidden>
+      <div class="cards">
+        <div class="card">
+          <img src="img/fac-skate.svg" alt="야외 스케이트장 빙판" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>가나다광장 야외 스케이트장</h3>
+            <p class="desc">가나다광장 · 1회 1시간 이용</p>
+            <dl><dt>접수기간</dt><dd>12.15 ~ 2.20</dd><dt>이용기간</dt><dd>12.20 ~ 2.22</dd></dl>
+            <button type="button" class="btn primary" data-name="가나다광장 야외 스케이트장">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-tennis.svg" alt="야외 테니스장 코트" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>마바공원 테니스장</h3>
+            <p class="desc">마바공원 · 코트 4면</p>
+            <dl><dt>접수기간</dt><dd>매월 1일 ~ 말일</dd><dt>이용기간</dt><dd>다음 달 전체</dd></dl>
+            <button type="button" class="btn primary" data-name="마바공원 테니스장">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-pool.svg" alt="실내 수영장 레인" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>다라구민체육센터 수영장 자유수영</h3>
+            <p class="desc">다라구민체육센터 · 50분 이용</p>
+            <dl><dt>접수기간</dt><dd>12.01 ~ 12.31</dd><dt>이용기간</dt><dd>1.02 ~ 1.31</dd></dl>
+            <button type="button" class="btn primary" data-name="다라구민체육센터 수영장 자유수영">예약하기</button>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-gym.svg" alt="실내 체육관 코트" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge info">안내중</span><span class="badge paid">유료</span></div>
+            <h3>사아구 공공 체육관 대관</h3>
+            <p class="desc">사아구 다목적 체육관 · 단체 대관</p>
+            <dl><dt>접수기간</dt><dd>1.02 ~ 1.10</dd><dt>이용기간</dt><dd>1.15 ~ 3.31</dd></dl>
+            <button type="button" class="btn primary" data-name="사아구 공공 체육관 대관">예약하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="reserve-msg" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>많이 찾는 서비스</h2>
+      <div class="slider-nav">
+        <button type="button" id="slide-prev">&#8592; 이전</button>
+        <button type="button" id="slide-next">다음 &#8594;</button>
+      </div>
+    </div>
+    <div class="slider" id="slider">
+      <div class="slider-track" id="slider-track">
+        <figure><img src="img/pop-3.svg" alt="목공 체험실 안내 그림" width="220" height="150"><figcaption>목공 체험실</figcaption></figure>
+        <figure><img src="img/pop-1.svg" alt="한강 야외수영장 안내 그림" width="220" height="150"><figcaption>한강 야외수영장</figcaption></figure>
+        <figure><img src="img/pop-5.svg" alt="가족 캠핑장 안내 그림" width="220" height="150"><figcaption>가족 캠핑장</figcaption></figure>
+        <figure><img src="img/pop-2.svg" alt="시민 테니스장 안내 그림" width="220" height="150"><figcaption>시민 테니스장</figcaption></figure>
+        <figure><img src="img/pop-4.svg" alt="작은 도서관 세미나실 안내 그림" width="220" height="150"><figcaption>작은 도서관 세미나실</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>새소식</h2>
+    <ul class="news">
+      <li><a href="news-2.html">공공 체육관 대관 감면 대상이 넓어졌어요</a><span class="date">12.12</span></li>
+      <li><a href="news-1.html">더보기</a> <span class="date">12.16</span></li>
+      <li><a href="news-3.html">예약 취소와 환불 방법 안내</a><span class="date">12.05</span></li>
+    </ul>
+    <p>시설 사진과 후기는 <a href="https://example.com/ganada-blog" target="_blank" rel="noopener">가나다시 공공서비스 블로그 (새 창)</a>에서 볼 수 있어요.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>가나다시 시민예약센터 (평가용 가상 기관) · 가나다시 다라로 123 · 대표전화 120</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="no-email.html">이메일 무단수집거부</a> · <a href="sitemap.html">사이트맵</a></p>
+    <div class="sns">
+      <a href="sns-blog.html"><img src="img/sns-blog.svg" alt="블로그"></a>
+      <a href="sns-insta.html"><img src="img/sns-insta.svg" alt="인스타그램"></a>
+      <a href="sns-youtube.html"><img src="img/sns-youtube.svg" alt="유튜브"></a>
+      <a href="sns-kakao.html"><img src="img/sns-kakao.svg" alt="카카오톡 채널"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  (function () {
+    var imgs = document.querySelectorAll('#hero img');
+    var ctrl = document.getElementById('hero-ctrl');
+    var i = 0, timer = null;
+    function next() { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }
+    function play() { timer = setInterval(next, 4000); ctrl.textContent = '배너 멈춤'; }
+    function stop() { clearInterval(timer); timer = null; ctrl.textContent = '배너 재생'; }
+    ctrl.addEventListener('click', function () { timer ? stop() : play(); });
+    play();
+  })();
+
+
+  (function () {
+    var tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          var on = (t === tab);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+  })();
+
+
+  document.querySelectorAll('.card .btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.getElementById('reserve-msg').textContent = b.dataset.name + ' 예약 화면으로 이동해요. (평가용 가상 페이지)';
+    });
+  });
+
+
+  (function () {
+    var box = document.getElementById('slider');
+    var track = document.getElementById('slider-track');
+    var pos = 0, step = 236, max = 2, startX = null;
+    function move(d) { pos = Math.min(max, Math.max(0, pos + d)); track.style.transform = 'translateX(' + (-pos * step) + 'px)'; }
+    document.getElementById('slide-prev').addEventListener('click', function () { move(-1); });
+    document.getElementById('slide-next').addEventListener('click', function () { move(1); });
+    box.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    box.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX; startX = null;
+      if (dx < -40) move(1);
+      if (dx > 40) move(-1);
+    });
+    box.addEventListener('pointercancel', function () { startX = null; });
+  })();
+</script>
+</body>
+</html>

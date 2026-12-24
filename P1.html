@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>index</title>
+<link rel="stylesheet" href="css/site.css">
+<style>
+  
+  .cards { gap: 0; }
+  .card { border: 0; border-radius: 0; }
+  .card .desc { color: #999; }
+  .steps .s1 { order: 1; }
+  .steps .s2 { order: 2; }
+  .steps .s3 { order: 3; }
+  .act-btn { display: inline-block; margin-top: 10px; background: #1b3c73; color: #fff; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .slider { cursor: grab; }
+  .sns { gap: 2px; }
+  .sns a, .sns img { width: 12px; height: 12px; }
+  .bg-banner { height: 160px; margin-top: 16px; border-radius: 12px; background-size: cover; background-position: center; }
+  .pager { display: flex; gap: 8px; margin-top: 10px; }
+  .pager.rev { flex-direction: row-reverse; justify-content: flex-end; }
+  .pager button { border: 1px solid #1b3c73; background: #fff; color: #1b3c73; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .link-a { display: inline-block; width: 0; height: 0; }
+  .tip { font-size: 14px; }
+  .layer-pop { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 50; }
+  .layer-pop .inner { background: #fff; border-radius: 12px; padding: 28px 32px; max-width: 420px; }
+  .keep-login { background: #eef3fb; border: 1px solid #1b3c73; border-radius: 8px; padding: 8px 12px; margin-top: 12px; font-size: 14px; }
+  .ticker { margin-top: 16px; }
+  .ticker-stop { border: 1px solid #1b3c73; border-radius: 6px; padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+  .layout { width: 100%; border-collapse: collapse; }
+  .layout th, .layout td { text-align: left; vertical-align: top; padding: 0 12px 0 0; font-weight: normal; }
+  .data { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px; }
+  .data th, .data td { border: 1px solid #c9d2de; padding: 8px; text-align: center; }
+  .data th { background: #f4f6f9; }
+  .data caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main" style="display:none">본문 바로가기</a>
+
+<div class="layer-pop" id="layer-pop">
+  <div class="inner">
+    <p><strong>연말 이벤트</strong> 12월 한 달 동안 체육시설 이용료를 10% 깎아 드려요.</p>
+    <button type="button" class="btn" onclick="document.getElementById('layer-pop').hidden = true">닫기</button>
+  </div>
+</div>
+
+<div class="notice-bar">이 페이지는 웹 접근성 평가를 위해 만든 가상 사이트입니다. 실제 기관이 아니며 예약할 수 없습니다.</div>
+
+<header>
+  <div class="util-bar"><div class="wrap">
+    <a href="P5.html">로그인</a>
+    <a href="P5.html">회원가입</a>
+    <a href="help.html">도움말</a>
+  </div></div>
+  <div class="wrap brand-row">
+    <a class="logo" href="P1.html"><img src="img/logo.svg" alt="가나다시 공공서비스예약" width="280" height="44"></a>
+    <form class="search" action="#" role="search">
+      <input type="text" name="q" placeholder="어떤 서비스를 찾고 계신가요?">
+      <button type="submit" aria-label="찾기 실행">검색</button>
+    </form>
+    <a class="icon-link" href="favorite.html"><img src="img/heart.svg" width="24" height="24"></a>
+  </div>
+  <nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+    <ul>
+      <li><a href="list-sports.html">체육시설</a></li>
+      <li><a href="list-space.html">공간시설</a></li>
+      <li><a href="list-culture.html">문화체험</a></li>
+      <li><a href="list-class.html">교육강좌</a></li>
+      <li><a href="P3.html">이용안내</a></li>
+    </ul>
+  </div></nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1 class="page-title">어떤 공공서비스를 예약할까요?</h1>
+  <ul class="quick">
+    <li><a href="P3.html">공지사항</a></li>
+    <li><a href="P5.html">체육시설 대관 신청</a></li>
+    <li><a href="P7.html">홍보 영상·새소식</a></li>
+    <li><a href="my-reservation.html">나의 예약내역</a></li>
+  </ul>
+  <div class="keep-login" id="keep-login">로그인 시간이 곧 끝나요. <button type="button" class="btn" onclick="keepLogin()">로그인 연장</button></div>
+  <p class="tip" tabindex="0">예약은 1인 4건까지 가능해요.</p>
+  <a href="#" class="link-a"></a>
+
+  <div class="hero" id="hero">
+    <img class="on" src="img/banner-skate.svg" alt="" width="1200" height="380">
+    <img src="img/banner-craft.svg" alt="주말 가족 공예 교실, 도자기·목공 체험 수강생 모집" width="1200" height="380">
+    <img src="img/banner-hall.svg" alt="공공 체육관 대관 안내, 평일 저녁과 주말 대관 신청 접수" width="1200" height="380">
+  </div>
+  <div class="bg-banner" style="background-image:url(img/banner-hall.svg)"></div>
+
+  <div class="ticker">
+    <strong>알림</strong>
+    <span id="ticker-text">겨울 야외 스케이트장 12월 20일 개장</span>
+    <span class="ticker-stop" onclick="moveTicker(-1)">이전</span><span class="ticker-stop" onclick="stopTicker()">정지</span><span class="ticker-stop" onclick="moveTicker(1)">다음</span>
+  </div>
+
+  <img src="img/line.svg" alt="" width="1200" height="4">
+
+  <section>
+    <h2>예약 이용 순서</h2>
+    <ol class="steps"><li class="s3">3단계 · 날짜 고르기</li><li class="s1">1단계 · 서비스 분야 고르기</li><li class="s2">2단계 · 지역 고르기</li></ol>
+  </section>
+
+  <section class="promo">
+    <p><b><i>오늘 마감</b></i> 겨울방학 어린이 수영 교실 마지막 접수일이에요.</p>
+    <p id="promo-text">이벤트 1 / 3 · 수영 교실 수강료 감면</p>
+    <div class="pager rev"><button type="button" onclick="promo(1)">다음</button><button type="button" onclick="promo(-1)">이전</button></div>
+  </section>
+
+  <section>
+    <h2>추천 서비스</h2>
+    <p>동그란 아이콘을 누르면 관심 서비스에 담겨요.</p>
+    <button type="button" onmousedown="addFav()" onkeydown="if (event.key === 'Enter') addFav()">관심 등록</button>
+    <div class="tab-row">
+      <div class="tab active" onclick="showTab(this, 'panel-sports')">체육시설</div>
+      <div class="tab" onclick="showTab(this, 'panel-culture')">문화·교육</div>
+    </div>
+
+    <div class="tab-panel" id="panel-sports">
+      <div class="cards">
+        <div class="card" onmouseenter="playSound()">
+          <img src="img/fac-skate.svg" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>가나다광장 야외 스케이트장</h3>
+            <p class="desc">가나다광장 · 1회 1시간 이용</p>
+            <dl><dt>접수기간</dt><dd>12.15 ~ 2.20</dd><dt>이용기간</dt><dd>12.20 ~ 2.22</dd></dl>
+            <div class="act-btn" onclick="reserve('가나다광장 야외 스케이트장')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-pool.svg" alt="실내 수영장 레인" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>다라구민체육센터 수영장 자유수영</h3>
+            <p class="desc">다라구민체육센터 · 50분 이용</p>
+            <dl><dt>접수기간</dt><dd>12.01 ~ 12.31</dd><dt>이용기간</dt><dd>1.02 ~ 1.31</dd></dl>
+            <div class="act-btn" onclick="reserve('다라구민체육센터 수영장 자유수영')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-tennis.svg" alt="야외 테니스장 코트" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>마바공원 테니스장</h3>
+            <p class="desc">마바공원 · 코트 4면</p>
+            <dl><dt>접수기간</dt><dd>매월 1일 ~ 말일</dd><dt>이용기간</dt><dd>다음 달 전체</dd></dl>
+            <div class="act-btn" onclick="reserve('마바공원 테니스장')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-gym.svg" alt="실내 체육관 코트" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge info">안내중</span><span class="badge paid">유료</span></div>
+            <h3>사아구 공공 체육관 대관</h3>
+            <p class="desc">사아구 다목적 체육관 · 단체 대관</p>
+            <dl><dt>접수기간</dt><dd>1.02 ~ 1.10</dd><dt>이용기간</dt><dd>1.15 ~ 3.31</dd></dl>
+            <div class="act-btn" onclick="reserve('사아구 공공 체육관 대관')">예약하기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-culture" hidden>
+      <div class="cards">
+        <div class="card">
+          <img src="img/fac-pottery.svg" alt="도자기 물레 체험" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>주말 가족 도자기 교실</h3>
+            <p class="desc">가나다 문화센터 · 4회 과정</p>
+            <dl><dt>접수기간</dt><dd>12.10 ~ 12.24</dd><dt>이용기간</dt><dd>1.06 ~ 1.27</dd></dl>
+            <div class="act-btn" onclick="reserve('주말 가족 도자기 교실')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-reading.svg" alt="도서관 세미나실" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge free">무료</span></div>
+            <h3>작은 도서관 세미나실</h3>
+            <p class="desc">다라 작은 도서관 · 최대 12명</p>
+            <dl><dt>접수기간</dt><dd>상시</dd><dt>이용기간</dt><dd>평일 9시 ~ 18시</dd></dl>
+            <div class="act-btn" onclick="reserve('작은 도서관 세미나실')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-concert.svg" alt="야외 공연장 무대" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge info">안내중</span><span class="badge free">무료</span></div>
+            <h3>시민 송년 음악회</h3>
+            <p class="desc">가나다 아트홀 · 선착순 300명</p>
+            <dl><dt>접수기간</dt><dd>12.16 ~ 12.26</dd><dt>이용기간</dt><dd>12.28</dd></dl>
+            <div class="act-btn" onclick="reserve('시민 송년 음악회')">예약하기</div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="img/fac-camping.svg" alt="숲속 캠핑장 텐트" width="300" height="190">
+          <div class="body">
+            <div class="badges"><span class="badge open">접수중</span><span class="badge paid">유료</span></div>
+            <h3>가나다 숲속 가족 캠핑장</h3>
+            <p class="desc">가나다 자연휴양림 · 1박</p>
+            <dl><dt>접수기간</dt><dd>매주 월요일</dd><dt>이용기간</dt><dd>그다음 주 금·토</dd></dl>
+            <div class="act-btn" onclick="reserve('가나다 숲속 가족 캠핑장')">예약하기</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="reserve-msg"></p>
+  </section>
+
+  <section>
+    <h2>시설 운영 시간과 이용료</h2>
+    <table class="data hours">
+      <tr><th rowspan="2">시설</th><th colspan="2">평일</th><th colspan="2">주말</th></tr>
+      <tr><th>오전</th><th>오후</th><th>오전</th><th>오후</th></tr>
+      <tr><th>스케이트장</th><td>10:00~12:00</td><td>13:00~21:00</td><td>09:00~12:00</td><td>13:00~22:00</td></tr>
+      <tr><th>수영장</th><td>06:00~12:00</td><td>13:00~21:00</td><td>08:00~12:00</td><td>13:00~18:00</td></tr>
+    </table>
+    <table class="data fee">
+      <caption>시설 이용료 (1회, 어른 기준)</caption>
+      <tr><td>시설</td><td>평일</td><td>주말</td></tr>
+      <tr><td>스케이트장</td><td>1,000원</td><td>1,500원</td></tr>
+      <tr><td>수영장</td><td>3,000원</td><td>3,500원</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>스케이트장 소개 영상과 좌석 선택</h2>
+    <table class="layout" summary="배치용 표"><tr><th>왼쪽</th><th>오른쪽</th></tr>
+      <tr>
+        <td><video controls src="media/skate-intro.mp4" width="640" height="360"></video></td>
+        <td><embed src="media/seat-map.swf" type="application/x-shockwave-flash" width="400" height="300"></td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>찾아오시는 길</h2>
+    <iframe src="map.html" title="frame" class="map"></iframe>
+  </section>
+
+  <section>
+    <h2>이번 주 인기 서비스</h2>
+    <div class="slider" id="slider">
+      <div class="slider-track" id="slider-track">
+        <figure><img src="img/pop-1.svg" title="한강 야외수영장 안내 그림" width="220" height="150"><figcaption>한강 야외수영장</figcaption></figure>
+        <figure><img src="img/pop-2.svg" alt="시민 테니스장 안내 그림" width="220" height="150"><figcaption>시민 테니스장</figcaption></figure>
+        <figure><img src="img/pop-3.svg" alt="목공 체험실 안내 그림" width="220" height="150"><figcaption>목공 체험실</figcaption></figure>
+        <figure><img src="img/pop-4.svg" alt="작은 도서관 세미나실 안내 그림" width="220" height="150"><figcaption>작은 도서관 세미나실</figcaption></figure>
+        <figure><img src="img/pop-5.svg" alt="가족 캠핑장 안내 그림" width="220" height="150"><figcaption>가족 캠핑장</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>새소식</h2>
+    <ul class="news">
+      <li><a href="news-1.html">더보기</a> <span class="date">12.16</span></li>
+      <li><a href="news-2.html">더보기</a> <span class="date">12.12</span></li>
+      <li><a href="news-3.html">여기</a>를 누르세요. <span class="date">12.05</span></li>
+    </ul>
+    <p>시설 사진과 후기는 <a href="https://example.com/ganada-blog" target="_blank" rel="noopener">가나다시 공공서비스 블로그 (새 창)</a>에서 볼 수 있어요.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>가나다시 시민예약센터 (평가용 가상 기관) · 가나다시 다라로 123 · 대표전화 120</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="no-email.html">이메일 무단수집거부</a> · <a href="sitemap.html">사이트맵</a></p>
+    <div class="sns">
+      <a href="sns-blog.html"><img src="img/sns-blog.svg" alt="블로그"></a>
+      <a href="sns-insta.html"><img src="img/sns-insta.svg" alt="인스타그램"></a>
+      <a href="sns-youtube.html"><img src="img/sns-youtube.svg" alt="유튜브"></a>
+      <a href="sns-kakao.html"><img src="img/sns-kakao.svg" alt="카카오톡 채널"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  (function () {
+    var imgs = document.querySelectorAll('#hero img');
+    var i = 0;
+    setInterval(function () {
+      imgs[i].classList.remove('on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('on');
+    }, 4000);
+  })();
+
+
+  var tickerMsgs = ['겨울 야외 스케이트장 12월 20일 개장', '공공 체육관 대관 감면 대상 확대', '연말연시 체육시설 휴관 일정 안내'];
+  var tickerNo = 0;
+  var tickerTimer = setInterval(function () {
+    tickerNo = (tickerNo + 1) % tickerMsgs.length;
+    document.getElementById('ticker-text').textContent = tickerMsgs[tickerNo];
+  }, 3000);
+  function stopTicker() { clearInterval(tickerTimer); }
+  function moveTicker(d) { tickerNo = (tickerNo + d + tickerMsgs.length) % tickerMsgs.length; document.getElementById('ticker-text').textContent = tickerMsgs[tickerNo]; }
+
+
+  setTimeout(function () { document.getElementById('keep-login').hidden = true; }, 3000);
+  function keepLogin() { document.getElementById('keep-login').textContent = '로그인 시간을 30분 연장했어요.'; }
+
+
+  var promoNo = 1;
+  function promo(d) {
+    promoNo = Math.min(3, Math.max(1, promoNo + d));
+    document.getElementById('promo-text').textContent = '이벤트 ' + promoNo + ' / 3';
+  }
+
+
+  function addFav() { document.getElementById('reserve-msg').textContent = '관심 서비스에 담았어요.'; }
+
+
+  function playSound() { new Audio('media/card-hover.mp3').play().catch(function () {}); }
+
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'h') { location.href = 'P1.html'; }
+  });
+
+
+  function showTab(el, panelId) {
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.hidden = true; });
+    el.classList.add('active');
+    document.getElementById(panelId).hidden = false;
+  }
+
+
+  function reserve(name) {
+    document.getElementById('reserve-msg').textContent = name + ' 예약 화면으로 이동해요. (평가용 가상 페이지)';
+  }
+
+
+  (function () {
+    var box = document.getElementById('slider');
+    var track = document.getElementById('slider-track');
+    var startX = null, pos = 0, step = 236, max = 2;
+    box.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    box.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      startX = null;
+      if (dx < -40 && pos < max) pos++;
+      if (dx > 40 && pos > 0) pos--;
+      track.style.transform = 'translateX(' + (-pos * step) + 'px)';
+    });
+    box.addEventListener('pointercancel', function () { startX = null; });
+  })();
+</script>
+</body>
+</html>

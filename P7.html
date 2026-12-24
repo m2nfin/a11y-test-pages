@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="120">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .news-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .news-card { border: 1px solid #dfe4ea; border-radius: 12px; overflow: hidden; }
+  .news-card.rev { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .news-card img { display: block; width: 100%; height: auto; }
+  .news-card .body { padding: 14px; }
+  .news-card h3 { font-size: 16px; margin: 0 0 6px; padding: 14px 14px 0; }
+  .news-card p { margin: 0; font-size: 14px; }
+  .more-row a { margin-right: 12px; }
+  .cardnews { text-align: center; }
+  .cardnews img { border-radius: 10px; }
+  .side-tools label { display: block; font-weight: 700; margin-bottom: 4px; }
+  .float-panel { position: fixed; right: 16px; bottom: 16px; background: #fff; border: 2px solid #1b3c73; border-radius: 12px; padding: 12px 14px; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,.15); z-index: 10; }
+  .float-panel strong { display: block; color: #1b3c73; margin-bottom: 6px; }
+  .float-panel ul { list-style: none; margin: 0; padding: 0; }
+  .float-panel li { margin: 4px 0; }
+  .float-panel a:focus { outline: 0; }
+  .x { width: 12px; height: 12px; padding: 0; font-size: 10px; line-height: 1; border: 1px solid #1b3c73; background: #fff; float: right; }
+  .bg-notice { height: 160px; border-radius: 12px; background-size: contain; background-repeat: no-repeat; }
+  .hero-copy { font-size: 26px; font-weight: 800; color: #c4c4c4; margin: 0 0 12px; }
+  .events { list-style: none; margin: 0; padding: 0; }
+  .events.mini-btn { display: flex; }
+  .events.mini-btn li { margin: 0; padding: 10px 14px; background: #eef3fb; }
+  .pager { display: flex; gap: 8px; margin-top: 10px; }
+  .pager.rev { flex-direction: row-reverse; justify-content: flex-end; }
+  .pager button { border: 1px solid #1b3c73; background: #fff; color: #1b3c73; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .page { margin-right: 6px; text-decoration: none; color: #1a1a1a; }
+  .page.on { color: #c0001a; }
+  .close-b { opacity: 0; }
+  .viewer { border: 1px solid #1b3c73; border-radius: 8px; padding: 16px; margin-top: 12px; }
+  .pinch-map { height: 200px; border: 1px solid #dfe4ea; border-radius: 8px; background: url(img/map-thumb.svg) center / contain no-repeat; touch-action: none; }
+  .layout { width: 100%; border-collapse: collapse; }
+  .layout td { vertical-align: top; padding: 0 12px 0 0; }
+  .layout caption { display: none; }
+  .data { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .data th, .data td { border: 1px solid #c9d2de; padding: 8px; text-align: center; }
+  .data th { background: #f4f6f9; }
+  .data caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+  .ebook .sheet { min-height: 200px; }
+  .ebook.big .sheet { font-size: 22px; }
+  .ebook.big .page-no { display: none; }
+</style>
+</head>
+<body>
+
+<audio src="media/bgm.mp3" autoplay loop></audio>
+
+<div class="notice-bar">이 페이지는 웹 접근성 평가를 위해 만든 가상 사이트입니다. 실제 기관이 아니며 예약할 수 없습니다.</div>
+
+<header>
+  <div class="util-bar"><div class="wrap">
+    <a href="P5.html">로그인</a>
+    <a href="P5.html">회원가입</a>
+  </div></div>
+  <div class="wrap brand-row">
+    <a class="logo" href="P1.html"><img src="img/logo.svg" alt="가나다시 공공서비스예약" width="280" height="44"></a>
+    <form class="search" action="#" role="search">
+      <label for="q" class="sr-only">서비스 검색어</label>
+      <input type="text" id="q" name="q" placeholder="어떤 서비스를 찾고 계신가요?">
+      <button type="submit">검색</button>
+    </form>
+    <a class="icon-link" href="favorite.html"><img src="img/heart.svg" alt="" width="24" height="24">관심 서비스</a>
+  </div>
+  <nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+    <ul>
+      <li><a href="list-sports.html">체육시설</a></li>
+      <li><a href="list-space.html">공간시설</a></li>
+      <li><a href="list-culture.html">문화체험</a></li>
+      <li><a href="list-class.html">교육강좌</a></li>
+      <li><a href="P3.html">이용안내</a></li>
+    </ul>
+  </div></nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1 class="page-title">홍보 영상과 새소식</h1>
+
+  <div class="ticker">
+    <strong>속보</strong>
+    <marquee>겨울 야외 스케이트장 12월 20일 개장 · 공공 체육관 대관 감면 대상 확대 · 연말연시 체육시설 휴관 일정 안내</marquee>
+  </div>
+
+  <img src="img/line.svg" alt="구분선 이미지" width="1200" height="4">
+
+  <section>
+    <h2>공공서비스예약 이용 방법 영상</h2>
+    <div class="video-box">
+      <video controls poster="img/video-poster.svg" width="1280" height="720">
+        <source src="media/guide.mp4" type="video/mp4">
+      </video>
+      <div class="side-tools">
+        <label for="video-cat">영상 분류</label>
+        <select id="video-cat" onchange="if (this.value) location.href = this.value;">
+          <option value="">분류를 고르세요</option>
+          <option value="video-sports.html">체육시설 이용 영상</option>
+          <option value="video-culture.html">문화체험 소개 영상</option>
+          <option value="video-class.html">교육강좌 미리보기</option>
+        </select>
+        <p>전체 영상은 <a href="https://example.com/ganada-youtube" target="_blank">가나다시 공공서비스 유튜브 채널</a>에서 볼 수 있어요.</p>
+        <p><button type="button" aria-label="재생 시작">영상 보기</button></p>
+        <p>안내 음성이 끝나면 다음 버튼을 누르세요.</p>
+        <p><button type="button" onfocus="playGuide()">안내 듣기</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>겨울 축제 영상</h2>
+    <p class="hero-copy">겨울 축제 개막</p>
+    <video controls src="media/festival.mp4" width="640" height="360"><track kind="captions" src="media/short-ko.vtt" srclang="ko" label="한국어"></video>
+    <img src="img/event-winter.svg" alt="겨울 축제 안내" width="560" height="140">
+    <p>축제 안내 페이지는 휴대폰으로 아래 그림을 찍어서 열어 주세요.</p>
+    <img src="img/qr-youtube.svg" alt="겨울 축제 안내 QR코드" width="120" height="120">
+    <div class="bg-notice" style="background-image:url(img/guide-discount.svg)"></div>
+  </section>
+
+  <section>
+    <h2>영상 목록</h2>
+    <table class="data">
+      <caption>목록</caption>
+      <tr><th>번호</th><th>영상 제목</th><th>길이</th></tr>
+      <tr><td>3</td><td>겨울 축제 하이라이트</td><td>2분 10초</td></tr>
+      <tr><td>2</td><td>체육관 대관 신청 방법</td><td>3분 05초</td></tr>
+      <tr><td>1</td><td>공공서비스예약 이용 방법</td><td>1분 40초</td></tr>
+    </table>
+    <p><a class="page on" href="#">1</a><a class="page" href="video-list-2.html">2</a><a class="page" href="video-list-3.html">3</a></p>
+    <div class="pager rev"><button type="button" onclick="listPage(1)">다음</button><button type="button" onclick="listPage(-1)">이전</button></div>
+  </section>
+
+  <section>
+    <h2>카드뉴스</h2>
+    <div class="cardnews">
+      <a href="cardnews-1.html" id="cardnews-link"><img src="img/news-card.svg" alt="" width="360" height="220" id="cardnews-img"></a>
+      <p>키보드 N 키를 누르면 다음 카드뉴스로 넘어가요. 휴대폰을 기울여도 넘어가요.</p>
+      <p><button type="button" class="btn" onclick="nextCard()">다음 카드</button> <button type="button" onpointerdown="vote()">추천하기</button></p>
+      <p id="cardnews-msg"></p>
+      <div class="viewer" tabindex="0">카드뉴스 크게 보기 (이 상자 안에서 Tab 키로 카드를 넘겨요)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>새소식</h2>
+    </div>
+    <p>휴대폰을 흔들면 최신 소식을 다시 불러와요.</p>
+    <div class="news-intro"><p>12월 셋째 주 소식을 모았어요.</p>
+    <div class="news-cards" id="news-list">
+      <div class="news-card">
+        <img src="img/news-1.svg" width="360" height="220">
+        <div class="body">
+          <h3>겨울 야외 스케이트장 개장</h3>
+          <p>12월 20일부터 가나다광장에서 운영해요.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="img/news-2.svg" title="체육관에서 배드민턴을 치는 시민들 그림" width="360" height="220">
+        <div class="body">
+          <h3>체육관 대관 감면 대상 확대</h3>
+          <p class="desc" class="small">다자녀 가정도 이용료를 줄여 드려요.</p>
+        </div>
+      </div>
+      <div class="news-card rev" id="news-list">
+        <div class="body"><p>토요일 오전, 도자기와 목공 수업을 가족이 함께 들어요.</p></div>
+        <h3>주말 가족 공예 교실 모집</h3>
+        <img src="img/news-3.svg" alt="도자기 교실 수업 모습 그림" width="360" height="220">
+      </div>
+    </div>
+    <p class="more-row">
+      <a href="news-1.html">더보기</a>
+      <a href="news-2.html">더보기</a>
+      <a href="news-3.html">여기</a>
+    </p>
+    <p id="news-msg"></p>
+    <h3>지난 소식 요약</h3>
+    <p>· 스케이트장 개장<br>· 체육관 감면 확대<br>· 공예 교실 모집</p>
+  </section>
+
+  <section>
+    <h2>섹션1</h2>
+    <ul class="events mini-btn">
+      <li>12.20 스케이트장 개장식</li>
+      <li>12.24 성탄 음악회</li>
+      <li>12.31 해넘이 행사</li>
+    </ul>
+    <audio controls src="media/city-bell.mp3"></audio>
+  </section>
+
+  <section>
+    <h2>카드뉴스 전자책</h2>
+    <button type="button" onclick="bigText('ebook-1')">글자 크게</button>
+    <div class="doc ebook" id="ebook-1" tabindex="0" role="region" aria-label="카드뉴스 전자책">
+      <nav class="doc-nav" aria-label="카드뉴스 전자책 쪽 이동"><a href="#eb1-p1">1쪽</a><a href="#eb1-p2">2쪽</a></nav>
+      <div class="sheet" id="eb1-p1"><h3>겨울 스케이트장</h3><p>12월 20일부터 2월 22일까지 가나다광장에서 운영해요.</p><p class="page-no">1 / 2쪽</p></div>
+      <div class="sheet" id="eb1-p2"><h3>이용 요금</h3><p>어른 1,000원, 어린이 500원이에요.</p><p class="page-no">2 / 2쪽</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>행사 안내 전자책</h2>
+    <button type="button" onclick="bigText('ebook-2')">글자 크게</button>
+    <div class="doc ebook" id="ebook-2" tabindex="0" role="region" aria-label="행사 안내 전자책">
+      <nav class="doc-nav" aria-label="행사 안내 전자책 쪽 이동"><a href="#eb2-p1">1쪽</a><a href="#eb2-p2">2쪽</a></nav>
+      <div class="sheet" id="eb2-p1"><h3>성탄 음악회</h3><p>12월 24일 저녁 7시, 가나다 아트홀에서 열려요.</p><p class="page-no">1 / 2쪽</p></div>
+      <div class="sheet" id="eb2-p2"><h3>해넘이 행사</h3><p>12월 31일 오후 5시, 가나다공원 전망대에서 열려요.</p><p class="page-no">2 / 2쪽</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>시설 둘러보기와 찾아오시는 길</h2>
+    <table class="layout"><caption>레이아웃</caption>
+      <tr>
+        <td><object data="media/vr-tour.swf" type="application/x-shockwave-flash" width="400" height="300"></object></td>
+        <td>
+          <p>지도는 두 손가락으로 벌려서 크게 볼 수 있어요.</p>
+          <div class="pinch-map" id="pinch-map"></div>
+          <img src="img/map-thumb.svg" alt="찾아오시는 길 약도" longdesc="map.html" width="360" height="220">
+          <iframe src="map.html"></iframe>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>시민 영상 올리기</h2>
+    <p class="msg" id="upload-msg"></p>
+    <form id="upload-form" action="#" novalidate>
+      <div class="field">
+        <label for="video-title">영상 제목</label> <input type="text" id="vtitle" name="vtitle">
+      </div>
+      <div class="field">
+        <label for="citizen-video">영상 파일</label>
+        <input type="file" id="citizen-video" name="citizen-video" accept="video/*">
+      </div>
+      <button type="submit" class="btn primary">영상 올리기</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>겨울 사진 공모</h2>
+    <p class="msg" id="contest-msg"></p>
+    <form id="contest-form" action="#" novalidate>
+      <div class="field">
+        <input type="text" name="contest-name" placeholder="이름">
+      </div>
+      <div class="field">
+        <label for="contest-photo">사진 파일</label>
+        <input type="file" id="contest-photo" name="contest-photo" accept="image/*">
+      </div>
+      <button type="submit" class="btn primary">사진 응모</button>
+    </form>
+  </section>
+</main>
+
+<aside class="float-panel" aria-label="즐겨찾는 서비스">
+  <button type="button" class="x" onclick="this.parentNode.hidden = true">×</button>
+  <strong>즐겨찾는 서비스</strong>
+  <ul>
+    <li><a href="my-reservation.html" tabindex="1">나의 예약내역</a></li>
+    <li><a href="help.html">도움말</a></li>
+  </ul>
+  <button type="button" class="close-b">닫기</button>
+</aside>
+
+<footer>
+  <div class="wrap">
+    <p>가나다시 시민예약센터 (평가용 가상 기관) · 가나다시 다라로 123 · 대표전화 120</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="no-email.html">이메일 무단수집거부</a> · <a href="sitemap.html">사이트맵</a></p>
+    <div class="sns">
+      <a href="sns-blog.html"><img src="img/sns-blog.svg" alt="블로그"></a>
+      <a href="sns-insta.html"><img src="img/sns-insta.svg" alt="인스타그램"></a>
+      <a href="sns-youtube.html"><img src="img/sns-youtube.svg" alt="유튜브"></a>
+      <a href="sns-kakao.html"><img src="img/sns-kakao.svg" alt="카카오톡 채널"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  window.onload = function(){ window.open('event.html'); };
+
+
+  var cardNo = 1;
+  function nextCard() {
+    cardNo = cardNo % 3 + 1;
+    document.getElementById('cardnews-link').href = 'cardnews-' + cardNo + '.html';
+    document.getElementById('cardnews-msg').textContent = cardNo + '번째 카드뉴스예요.';
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'n' || e.key === 'N') { nextCard(); }
+  });
+
+
+  window.addEventListener('deviceorientation', function (e) {
+    if (e.gamma && Math.abs(e.gamma) > 40) { nextCard(); }
+  });
+
+
+  window.addEventListener('devicemotion', function (e) {
+    var a = e.accelerationIncludingGravity;
+    if (a && Math.abs(a.x) > 15) {
+      document.getElementById('news-msg').textContent = '최신 소식을 다시 불러왔어요.';
+    }
+  });
+
+
+  function vote() { document.getElementById('cardnews-msg').textContent = '추천했어요.'; }
+
+
+  function playGuide() { new Audio('media/guide-voice.mp3').play().catch(function () {}); }
+
+
+  document.querySelector('.viewer').addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { e.preventDefault(); nextCard(); }
+  });
+
+
+  var listNo = 1;
+  function listPage(d) { listNo = Math.min(3, Math.max(1, listNo + d)); }
+
+
+  function bigText(id) { document.getElementById(id).classList.toggle('big'); }
+
+
+  (function () {
+    var map = document.getElementById('pinch-map'), startDist = null, scale = 1;
+    map.addEventListener('touchmove', function (e) {
+      if (e.touches.length !== 2) return;
+      var dx = e.touches[0].clientX - e.touches[1].clientX, dy = e.touches[0].clientY - e.touches[1].clientY;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (startDist === null) startDist = d;
+      scale = Math.min(3, Math.max(1, d / startDist));
+      map.style.backgroundSize = (scale * 100) + '%';
+    });
+    map.addEventListener('touchend', function () { startDist = null; });
+  })();
+
+
+  var uploadForm = document.getElementById('upload-form');
+  var uploadMsg = document.getElementById('upload-msg');
+  uploadForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!uploadForm['citizen-video'].value) {
+      uploadMsg.textContent = '파일을 고르세요.';
+      uploadForm.querySelectorAll('input').forEach(function(el){ el.disabled = true; });
+      return;
+    }
+    uploadMsg.textContent = '영상을 올렸어요. (평가용 가상 페이지)';
+  });
+
+
+  var contestForm = document.getElementById('contest-form');
+  var msg = document.getElementById('contest-msg');
+  contestForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!contestForm['contest-name'].value || !contestForm['contest-photo'].value) {
+      msg.textContent = '오류';
+      return;
+    }
+    msg.textContent = '응모했어요. (평가용 가상 페이지)';
+  });
+</script>
+</body>
+</html>

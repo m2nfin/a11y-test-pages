@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가나다시 공공서비스예약 - 체육관 대관 신청</title>
+<link rel="stylesheet" href="css/site.css">
+<style>
+  main p a { text-decoration: underline; }
+  .req-mark { color: #b00018; font-weight: 800; }
+  .timer { display: flex; align-items: center; gap: 10px; background: #f4f6f9; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+  .help-text { font-size: 13px; color: #444; margin: 4px 0 0; }
+  .error { color: #b00018; font-size: 13px; font-weight: 700; margin: 4px 0 0; }
+  .error-summary { border: 2px solid #b00018; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .error-summary ul { margin: 6px 0 0; padding-left: 18px; }
+  .check { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 12px; }
+  .alt-login { margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<div class="notice-bar">이 페이지는 웹 접근성 평가를 위해 만든 가상 사이트입니다. 실제 기관이 아니며 예약할 수 없습니다.</div>
+
+<header>
+  <div class="util-bar"><div class="wrap">
+    <a href="P6.html">로그인</a>
+    <a href="P6.html">회원가입</a>
+    <a href="help.html">도움말</a>
+  </div></div>
+  <div class="wrap brand-row">
+    <a class="logo" href="P2.html"><img src="img/logo.svg" alt="가나다시 공공서비스예약" width="280" height="44"></a>
+    <a class="icon-link" href="favorite.html"><img src="img/heart.svg" alt="" width="24" height="24">관심 서비스</a>
+  </div>
+  <nav class="gnb" aria-label="주 메뉴"><div class="wrap">
+    <ul>
+      <li><a href="list-sports.html">체육시설</a></li>
+      <li><a href="list-space.html">공간시설</a></li>
+      <li><a href="list-culture.html">문화체험</a></li>
+      <li><a href="list-class.html">교육강좌</a></li>
+      <li><a href="P4.html">이용안내</a></li>
+    </ul>
+  </div></nav>
+</header>
+
+<main id="main" class="wrap">
+  <h1 class="page-title">체육관 대관 신청</h1>
+  <p class="lead">로그인한 뒤 공공 체육관 대관을 신청할 수 있어요. 감면 대상인지 궁금하면 <a href="policy-discount.html">감면 대상과 증빙 서류</a>를 먼저 확인하세요.</p>
+
+  <div class="timer" role="status">
+    <span>신청 화면은 <strong id="time-left">20분 00초</strong> 뒤에 닫혀요.</span>
+    <button type="button" class="btn" id="extend-btn">시간 20분 연장</button>
+  </div>
+
+  <div class="form-layout">
+    <section class="panel-box">
+      <h2>로그인</h2>
+      <form id="login-form" action="#">
+        <div class="field">
+          <label for="uid">아이디</label>
+          <input type="text" id="uid" name="uid" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="upw">비밀번호</label>
+          <input type="password" id="upw" name="upw" autocomplete="current-password">
+          <p class="help-text">비밀번호 관리 프로그램에서 붙여넣어도 돼요.</p>
+        </div>
+        <div class="field">
+          <label for="captcha">자동 입력 방지 문자</label>
+          <img src="img/captcha.svg" alt="자동 입력 방지 문자 그림" width="200" height="60">
+          <input type="text" id="captcha" name="captcha">
+        </div>
+        <button type="submit" class="btn primary">로그인</button>
+      </form>
+      <p class="alt-login"><a href="login-phone.html">그림 문자 없이 휴대폰 인증으로 로그인</a></p>
+      <p><a href="find-password.html">비밀번호 찾기</a></p>
+    </section>
+
+    <section class="panel-box">
+      <h2>공공 체육관 대관 신청</h2>
+      <p class="guide"><span class="req-mark">*</span> 표시가 있는 칸은 꼭 입력해야 해요(필수).</p>
+      <div id="error-box"></div>
+      <p class="msg" id="form-msg" aria-live="polite"></p>
+
+      <form id="apply-form" action="#" novalidate>
+        <div class="step on" id="step-1">
+          <p class="step-title" id="step-1-title" tabindex="-1">1단계 · 신청자 정보</p>
+          <div class="field">
+            <label for="name">신청자 이름 <span class="req-mark">*</span> (필수)</label>
+            <input type="text" id="name" name="name" autocomplete="name" data-req="신청자 이름">
+          </div>
+          <div class="field">
+            <label for="email">이메일 <span class="req-mark">*</span> (필수)</label>
+            <input type="email" id="email" name="email" autocomplete="email" data-req="이메일">
+          </div>
+          <div class="field">
+            <label for="userid">아이디 <span class="req-mark">*</span> (필수)</label>
+            <div class="row">
+              <input type="text" id="userid" name="userid" data-req="아이디">
+              <button type="button" class="btn" id="check-id">중복 확인</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">휴대폰 번호 (선택)</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="addr">신청자 주소 <span class="req-mark">*</span> (필수)</label>
+            <div class="row">
+              <input type="text" id="addr" name="addr" autocomplete="street-address" data-req="신청자 주소">
+              <button type="button" class="btn" data-addr="addr">주소 검색</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="addr-detail">상세 주소 <span class="req-mark">*</span> (필수)</label>
+            <input type="text" id="addr-detail" name="addr-detail" autocomplete="address-line2" data-req="상세 주소">
+          </div>
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn primary" data-go="2">다음 단계</button>
+          </div>
+        </div>
+
+        <div class="step" id="step-2">
+          <p class="step-title" id="step-2-title" tabindex="-1">2단계 · 대관 정보와 감면 서류 받을 주소</p>
+          <div class="field">
+            <input type="text" id="team" name="team" placeholder="단체 이름 (필수)" data-req="단체 이름">
+          </div>
+          <div class="field">
+            <label for="use-date">이용 날짜 <span class="req-mark">*</span> (필수)</label>
+            <input type="date" id="use-date" name="use-date" data-req="이용 날짜">
+          </div>
+          <div class="field">
+            <label for="use-time">이용 시간</label>
+            <select id="use-time" name="use-time">
+              <option>19:00 ~ 21:00</option>
+              <option>21:00 ~ 23:00</option>
+              <option>토요일 09:00 ~ 12:00</option>
+            </select>
+          </div>
+          <label class="check"><input type="checkbox" id="same-addr"> 감면 통지서 받을 주소가 신청자 주소와 같아요</label>
+          <div class="field">
+            <label for="mail-addr">통지서 받을 주소 <span class="req-mark">*</span> (필수)</label>
+            <div class="row">
+              <input type="text" id="mail-addr" name="mail-addr" autocomplete="street-address" data-req="통지서 받을 주소">
+              <button type="button" class="btn" data-addr="mail-addr">주소 검색</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mail-addr-detail">통지서 받을 상세 주소 <span class="req-mark">*</span> (필수)</label>
+            <input type="text" id="mail-addr-detail" name="mail-addr-detail" autocomplete="address-line2" data-req="통지서 받을 상세 주소">
+          </div>
+          <p class="guide">다 입력했으면 「대관 신청하기」 버튼을 누르세요. 이용 규칙은 <a href="rules.html" target="_blank" rel="noopener">체육관 이용 규칙 전문 보기 (새 창)</a>에서 확인할 수 있어요.</p>
+          <div class="actions">
+            <button type="button" class="btn" data-go="1">이전 단계</button>
+            <button type="submit" class="btn primary">대관 신청하기</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>가나다시 시민예약센터 (평가용 가상 기관) · 가나다시 다라로 123 · 대표전화 120</p>
+    <p><a href="privacy.html">개인정보처리방침</a> · <a href="no-email.html">이메일 무단수집거부</a> · <a href="sitemap.html">사이트맵</a></p>
+    <div class="sns">
+      <a href="sns-blog.html"><img src="img/sns-blog.svg" alt="블로그"></a>
+      <a href="sns-insta.html"><img src="img/sns-insta.svg" alt="인스타그램"></a>
+      <a href="sns-youtube.html"><img src="img/sns-youtube.svg" alt="유튜브"></a>
+      <a href="sns-kakao.html"><img src="img/sns-kakao.svg" alt="카카오톡 채널"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('apply-form');
+  var msg = document.getElementById('form-msg');
+  var errorBox = document.getElementById('error-box');
+
+
+  (function () {
+    var left = 20 * 60;
+    var out = document.getElementById('time-left');
+    function show() { out.textContent = Math.floor(left / 60) + '분 ' + String(left % 60).padStart(2, '0') + '초'; }
+    setInterval(function () { if (left > 0) { left--; show(); } }, 1000);
+    document.getElementById('extend-btn').addEventListener('click', function () { left += 20 * 60; show(); });
+  })();
+
+  function goStep(n) {
+    document.getElementById('step-1').classList.toggle('on', n === 1);
+    document.getElementById('step-2').classList.toggle('on', n === 2);
+    document.getElementById('step-' + n + '-title').focus();
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { goStep(Number(b.dataset.go)); });
+  });
+
+  document.getElementById('check-id').addEventListener('click', function () {
+    msg.textContent = form.userid.value ? '사용할 수 있는 아이디예요.' : '아이디를 먼저 입력해 주세요.';
+  });
+
+  document.querySelectorAll('[data-addr]').forEach(function (b) {
+    b.addEventListener('click', function () { document.getElementById(b.dataset.addr).value = '가나다시 다라로 45'; });
+  });
+
+
+  document.getElementById('same-addr').addEventListener('change', function () {
+    if (this.checked) {
+      form['mail-addr'].value = form.addr.value;
+      form['mail-addr-detail'].value = form['addr-detail'].value;
+    }
+  });
+
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = [];
+    form.querySelectorAll('[data-req]').forEach(function (el) {
+      var bad = !el.value;
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) missing.push(el);
+    });
+    if (missing.length) {
+      errorBox.innerHTML = '<div class="error-summary" role="alert" tabindex="-1" id="err-sum"><strong>입력하지 않은 칸이 ' + missing.length + '개 있어요.</strong><ul>' +
+        missing.map(function (el) { return '<li>' + el.dataset.req + '을(를) 입력해 주세요.</li>'; }).join('') + '</ul></div>';
+      var first = missing[0];
+      goStep(first.closest('#step-1') ? 1 : 2);
+      first.focus();
+      return;
+    }
+    errorBox.innerHTML = '';
+    msg.textContent = '대관 신청이 접수되었어요. (평가용 가상 페이지)';
+  });
+
+  document.getElementById('login-form').addEventListener('submit', function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>

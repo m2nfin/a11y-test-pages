@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220"><rect width="100%" height="100%" fill="#f4f6f9"/>
+<rect x="200" y="20" width="160" height="40" rx="6" fill="#fff" stroke="#1b3c73" stroke-width="2"/><text x="280" y="46" text-anchor="middle" font-size="14" font-family="Malgun Gothic,sans-serif" fill="#1a1a1a">체육진흥과장</text>
+<path d="M280 60 v30 M90 90 h380 M90 90 v30 M280 90 v30 M470 90 v30" stroke="#1b3c73" stroke-width="2" fill="none"/>
+<rect x="10" y="120" width="160" height="40" rx="6" fill="#fff" stroke="#1b3c73" stroke-width="2"/><text x="90" y="146" text-anchor="middle" font-size="14" font-family="Malgun Gothic,sans-serif" fill="#1a1a1a">시설관리팀</text>
+<rect x="200" y="120" width="160" height="40" rx="6" fill="#fff" stroke="#1b3c73" stroke-width="2"/><text x="280" y="146" text-anchor="middle" font-size="14" font-family="Malgun Gothic,sans-serif" fill="#1a1a1a">대관접수팀</text>
+<rect x="390" y="120" width="160" height="40" rx="6" fill="#fff" stroke="#1b3c73" stroke-width="2"/><text x="470" y="146" text-anchor="middle" font-size="14" font-family="Malgun Gothic,sans-serif" fill="#1a1a1a">감면심사팀</text>
+</svg>
